@@ -1,0 +1,193 @@
+/* Chrome Extension Styles for Table Formatter */
+
+/* Hide default extension elements to prevent conflicts */
+.table-formatter-hidden {
+  display: none !important;
+}
+
+/* Floating indicator styles */
+#table-formatter-indicator {
+  position: fixed !important;
+  top: 60px !important;
+  right: 20px !important;
+  background: #1a73e8 !important;
+  color: white !important;
+  padding: 8px !important;
+  border-radius: 50% !important;
+  font-size: 16px !important;
+  cursor: pointer !important;
+  z-index: 10000 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+  transition: all 0.2s ease !important;
+  opacity: 0.7 !important;
+  user-select: none !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+#table-formatter-indicator:hover {
+  opacity: 1 !important;
+  transform: scale(1.1) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+}
+
+/* Dialog overlay */
+#table-formatter-dialog {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 10000 !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Dialog content */
+#table-formatter-dialog > div:first-child {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  background: white !important;
+  padding: 24px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.15) !important;
+  z-index: 10001 !important;
+  min-width: 320px !important;
+  max-width: 480px !important;
+}
+
+/* Dialog backdrop */
+#table-formatter-dialog > div:last-child {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: rgba(0,0,0,0.4) !important;
+  z-index: 10000 !important;
+}
+
+/* Button styles */
+#table-formatter-dialog button {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  padding: 10px 16px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  outline: none !important;
+}
+
+#table-formatter-dialog button:hover {
+  opacity: 0.9 !important;
+  transform: translateY(-1px) !important;
+}
+
+#table-formatter-dialog button:active {
+  transform: translateY(0) !important;
+}
+
+/* Notification styles */
+.table-formatter-notification {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  background: #137333 !important;
+  color: white !important;
+  padding: 16px 20px !important;
+  border-radius: 8px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 14px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+  z-index: 10002 !important;
+  max-width: 400px !important;
+  animation: slideIn 0.3s ease-out !important;
+}
+
+.table-formatter-notification.error {
+  background: #d93025 !important;
+}
+
+.table-formatter-notification.info {
+  background: #1a73e8 !important;
+}
+
+/* Slide-in animation */
+@keyframes slideIn {
+  from { 
+    transform: translateX(100%) !important; 
+    opacity: 0 !important; 
+  }
+  to { 
+    transform: translateX(0) !important; 
+    opacity: 1 !important; 
+  }
+}
+
+/* Prevent conflicts with Google Docs styles */
+.table-formatter-element {
+  all: initial !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Ensure proper layering above Google Docs interface */
+.table-formatter-overlay {
+  position: fixed !important;
+  z-index: 10000 !important;
+  pointer-events: auto !important;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+  #table-formatter-indicator {
+    top: 50px !important;
+    right: 15px !important;
+    padding: 6px !important;
+    font-size: 14px !important;
+  }
+  
+  #table-formatter-dialog > div:first-child {
+    min-width: 280px !important;
+    max-width: 90vw !important;
+    padding: 20px !important;
+  }
+  
+  .table-formatter-notification {
+    top: 15px !important;
+    right: 15px !important;
+    max-width: 90vw !important;
+    padding: 12px 16px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  #table-formatter-indicator {
+    border: 2px solid #000 !important;
+  }
+  
+  #table-formatter-dialog > div:first-child {
+    border: 2px solid #000 !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  #table-formatter-indicator {
+    transition: none !important;
+  }
+  
+  #table-formatter-indicator:hover {
+    transform: none !important;
+  }
+  
+  .table-formatter-notification {
+    animation: none !important;
+  }
+  
+  #table-formatter-dialog button:hover {
+    transform: none !important;
+  }
+} 

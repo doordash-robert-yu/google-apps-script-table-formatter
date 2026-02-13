@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Google Docs Table Formatter",
+  "version": "1.0",
+  "description": "Quickly format tables in Google Docs with professional styling",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "notifications",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://docs.google.com/*",
+    "https://script.google.com/*",
+    "https://www.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://docs.google.com/document/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "enhanced-popup.html",
+    "default_title": "Format Tables"
+  },
+  "oauth2": {
+    "client_id": "517287597568-faohoor3qpejgcgnjcud6ah6tneplcgm.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/script.projects",
+      "https://www.googleapis.com/auth/documents",
+      "https://www.googleapis.com/auth/drive.readonly"
+    ]
+  }
+} 

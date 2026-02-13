@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Cursor IDE
+.cursor/
+
+# Chrome extension build artifacts
+*.crx
+*.pem
+
+# Zip archives (can be regenerated)
+chrome-extension.zip
